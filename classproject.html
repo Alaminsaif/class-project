@@ -1,0 +1,184 @@
+
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All HTML Tags Demo</title>
+    <base href="/">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        section, article, aside, nav { border: 1px solid #ccc; margin: 10px; padding: 10px; }
+    </style>
+    <script>
+        function showAlert() {
+            alert("Hello from <script>!");
+        }
+    </script>
+</head>
+<body onload="showAlert()">
+    <header>
+        <h1>HTML Tags Showcase</h1>
+        <nav>
+            <ul>
+                <li><a href="#text">Text Tags</a></li>
+                <li><a href="#media">Media</a></li>
+                <li><a href="#form">Forms</a></li>
+                <li><a href="#table">Tables</a></li>
+                <li><a href="#semantic">Semantic</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Text Tags -->
+        <section id="text">
+            <h2>Text & Formatting Tags</h2>
+            <p>This is a <b>bold</b>, <strong>strong</strong>, <i>italic</i>, <em>emphasized</em> text with <u>underline</u>.</p>
+            <p><mark>Marked</mark> text and <small>small</small> text. <del>Deleted</del> and <ins>Inserted</ins> text.</p>
+            <p>Superscript: H<sub>2</sub>O and E = mc<sup>2</sup></p>
+            <abbr title="HyperText Markup Language">HTML</abbr> is fun!
+            <blockquote cite="https://developer.mozilla.org/">This is a blockquote element.</blockquote>
+            <code>&lt;div&gt;Hello&lt;/div&gt;</code>
+            <pre>
+function hello() {
+    console.log("Hello World");
+}
+            </pre>
+            <q cite="https://example.com">This is a short quote.</q>
+            <address>123 Main St, Web City</address>
+            <bdo dir="rtl">Reversed Text</bdo>
+        </section>
+
+        <!-- Media Tags -->
+        <section id="media">
+            <h2>Media</h2>
+            <figure>
+                <img src="https://via.placeholder.com/150" alt="Placeholder Image">
+                <figcaption>Sample Image</figcaption>
+            </figure>
+            <audio controls>
+                <source src="sample.mp3" type="audio/mp3">
+                Your browser does not support audio.
+            </audio>
+            <video controls width="250">
+                <source src="sample.mp4" type="video/mp4">
+                Your browser does not support video.
+            </video>
+            <embed src="https://www.example.com" width="300" height="100">
+            <object data="https://www.example.com" width="300" height="100"></object>
+        </section>
+
+        <!-- Form Tags -->
+        <section id="form">
+            <h2>Forms</h2>
+            <form action="#" method="post">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name">
+                
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email">
+
+                <label for="date">Date:</label>
+                <input type="date" id="date" name="date">
+
+                <label for="range">Volume:</label>
+                <input type="range" id="range" name="range">
+
+                <label for="file">Upload File:</label>
+                <input type="file" id="file" name="file">
+
+                <label for="color">Pick Color:</label>
+                <input type="color" id="color" name="color">
+
+                <br><br>
+
+                <textarea name="message" rows="4" cols="30">Type something...</textarea><br>
+                
+                <select name="choice">
+                    <option value="1">One</option>
+                    <option value="2">Two</option>
+                </select>
+
+                <fieldset>
+                    <legend>Gender</legend>
+                    <input type="radio" name="gender" value="male"> Male
+                    <input type="radio" name="gender" value="female"> Female
+                </fieldset>
+
+                <input type="checkbox" name="subscribe"> Subscribe<br>
+                <button type="submit">Submit</button>
+            </form>
+        </section>
+
+        <!-- Table Tags -->
+        <section id="table">
+            <h2>Tables</h2>
+            <table border="1">
+                <caption>Sample Table</caption>
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Apple</td>
+                        <td>$1</td>
+                    </tr>
+                    <tr>
+                        <td>Orange</td>
+                        <td>$2</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td>Total</td>
+                        <td>$3</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </section>
+
+        <!-- Semantic Tags -->
+        <section id="semantic">
+            <h2>Semantic Elements</h2>
+            <article>
+                <h3>Article Title</h3>
+                <p>This is an article section.</p>
+            </article>
+
+            <aside>
+                <p>This is an aside (sidebar info).</p>
+            </aside>
+
+            <details>
+                <summary>Click to expand</summary>
+                <p>More information inside details tag.</p>
+            </details>
+
+            <dialog open>This is a dialog box.</dialog>
+
+            <meter value="0.6">60%</meter><br>
+            <progress value="70" max="100">70%</progress><br>
+
+            <time datetime="2025-10-20">October 20, 2025</time>
+            <data value="42">Answer</data>
+            <output>Result: 100</output>
+            <ruby>漢 <rt>kan</rt></ruby>
+            <wbr>LongWord<wbr>Split<wbr>Here
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 My HTML Tag Showcase</p>
+    </footer>
+</body>
+</html>
+
+
+---
+
+---

@@ -1,0 +1,223 @@
+<!--
+File: ecommerce.html
+Description: Simple single-file ecommerce front page using HTML5 semantic tags and CSS. No JS required; uses CSS only for layout and interactions.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mini E‑Commerce — ShopNow</title>
+  <style>
+    /* Reset + basics */
+    :root{
+      --accent: #0b84ff;
+      --muted:#6b6b6b;
+      --card:#ffffff;
+      --bg:#f4f7fb;
+      --radius:12px;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:var(--bg);color:#111}
+    a{color:inherit;text-decoration:none}
+
+    header{background:linear-gradient(90deg,var(--accent),#6a9cff);color:#fff;padding:20px;border-bottom-left-radius:18px;border-bottom-right-radius:18px}
+    .container{max-width:1100px;margin:0 auto;padding:20px}
+
+    .top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:8px;background:white;color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700}
+    nav ul{display:flex;gap:12px;list-style:none;padding:0;margin:0}
+    nav a{padding:8px 10px;border-radius:8px;background:transparent;color:#fff;opacity:.95}
+
+    /* Hero */
+    .hero{display:flex;gap:20px;align-items:center;justify-content:space-between;margin-top:18px}
+    .hero .left{flex:1}
+    .hero h1{margin:0 0 8px;font-size:28px}
+    .hero p{margin:0;color:rgba(255,255,255,.95)}
+    .search{margin-top:14px;display:flex;gap:8px}
+    .search input{flex:1;padding:10px;border-radius:10px;border:0}
+    .search button{padding:10px 14px;border-radius:10px;border:0;background:#fff;color:var(--accent);font-weight:600}
+
+    main{padding:26px 0}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+    .card{background:var(--card);border-radius:var(--radius);padding:14px;box-shadow:0 6px 18px rgba(15,30,60,.06);display:flex;flex-direction:column;gap:12px}
+    .thumb{height:160px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#eef3ff,#fff);font-weight:700;color:var(--muted)}
+    .meta{display:flex;align-items:center;justify-content:space-between}
+    .price{font-weight:700}
+    .btn{padding:8px 10px;border-radius:10px;border:0;background:var(--accent);color:#fff;cursor:pointer}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* Product detail layout for product card example (non-functional) */
+    .badge{background:#ffefc6;padding:6px 8px;border-radius:999px;font-size:13px}
+
+    footer{padding:24px 0;color:var(--muted)}
+
+    /* responsive tweaks */
+    @media (max-width:700px){
+      .hero{flex-direction:column;align-items:flex-start}
+      .hero h1{font-size:22px}
+      header{padding:14px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container top">
+      <div class="brand">
+        <div class="logo">SN</div>
+        <div>
+          <div style="font-weight:700">ShopNow</div>
+          <div style="font-size:12px;opacity:.95">Simple demo store</div>
+        </div>
+      </div>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="small">Cart (0)</div>
+        <button class="btn" aria-label="Login">Login</button>
+      </div>
+    </div>
+
+    <div class="container hero" style="margin-top:16px">
+      <div class="left">
+        <h1>Welcome to ShopNow — curated picks for you</h1>
+        <p>Clean single-file example of an e‑commerce front page using semantic HTML5 and CSS.</p>
+        <div class="search">
+          <input type="search" placeholder="Search products, e.g. 'headphones'" aria-label="Search products">
+          <button>Search</button>
+        </div>
+      </div>
+      <div class="right" style="min-width:220px;">
+        <div style="background:rgba(255,255,255,.08);padding:16px;border-radius:12px;color:#fff">
+          <div style="font-weight:700">Special</div>
+          <div class="small">Free shipping on orders over ৳ 500</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="products">
+      <h2 style="margin-top:0">Products</h2>
+      <p class="small">A responsive grid of product cards — images are illustrations.</p>
+      <div class="grid" aria-live="polite">
+        <!-- Product 1 -->
+        <article class="card" role="article">
+          <figure class="thumb" aria-hidden="true">
+            <!-- inline SVG as placeholder image -->
+            <svg width="140" height="100" viewBox="0 0 140 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="140" height="100" rx="10" fill="#f6fbff"/>
+              <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#6b6b6b">Product</text>
+            </svg>
+          </figure>
+          <div>
+            <div style="font-weight:700">Wireless Headphones</div>
+            <div class="small">Comfortable, long battery life</div>
+          </div>
+          <div class="meta">
+            <div class="price">৳ 1,950</div>
+            <div style="display:flex;gap:8px">
+              <button class="btn">Add</button>
+              <div class="badge">Top</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 2 -->
+        <article class="card">
+          <figure class="thumb" aria-hidden="true">
+            <svg width="140" height="100" viewBox="0 0 140 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="140" height="100" rx="10" fill="#fff7f0"/>
+              <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#6b6b6b">Product</text>
+            </svg>
+          </figure>
+          <div>
+            <div style="font-weight:700">Portable Charger</div>
+            <div class="small">20,000 mAh — Fast charge</div>
+          </div>
+          <div class="meta">
+            <div class="price">৳ 850</div>
+            <button class="btn">Add</button>
+          </div>
+        </article>
+
+        <!-- Product 3 -->
+        <article class="card">
+          <figure class="thumb" aria-hidden="true">
+            <svg width="140" height="100" viewBox="0 0 140 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="140" height="100" rx="10" fill="#f2fff6"/>
+              <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#6b6b6b">Product</text>
+            </svg>
+          </figure>
+          <div>
+            <div style="font-weight:700">Eco Water Bottle</div>
+            <div class="small">Stainless, BPA-free</div>
+          </div>
+          <div class="meta">
+            <div class="price">৳ 420</div>
+            <button class="btn">Add</button>
+          </div>
+        </article>
+
+        <!-- Product 4 -->
+        <article class="card">
+          <figure class="thumb" aria-hidden="true">
+            <svg width="140" height="100" viewBox="0 0 140 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="140" height="100" rx="10" fill="#fff8f8"/>
+              <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#6b6b6b">Product</text>
+            </svg>
+          </figure>
+          <div>
+            <div style="font-weight:700">Desk Lamp</div>
+            <div class="small">Adjustable brightness</div>
+          </div>
+          <div class="meta">
+            <div class="price">৳ 1,200</div>
+            <button class="btn">Add</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <aside style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
+      <div style="background:var(--card);padding:12px;border-radius:12px;box-shadow:0 6px 12px rgba(15,30,60,.04)">
+        <div style="font-weight:700">Newsletter</div>
+        <div class="small">Get updates &amp; offers</div>
+        <form style="margin-top:8px;display:flex;gap:8px">
+          <input type="email" placeholder="Email address" aria-label="Email">
+          <button class="btn">Subscribe</button>
+        </form>
+      </div>
+
+      <div style="background:var(--card);padding:12px;border-radius:12px;box-shadow:0 6px 12px rgba(15,30,60,.04);flex:1;min-width:240px">
+        <div style="font-weight:700">About ShopNow</div>
+        <div class="small">Demo e‑commerce layout created with HTML5 semantic tags and pure CSS. Perfect starter template for students.</div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+      <div>© ShopNow — 2025</div>
+      <div class="small">Made with semantic HTML5 & CSS</div>
+    </div>
+  </footer>
+</body>
+</html>
+
+
+<!--
+File: personal_repo.html
+Description: Single-file personal repository / portfolio page using HTML5 and CSS. Contains project cards, repo-style layout, download buttons and contact form.
+-->
+

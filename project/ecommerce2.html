@@ -1,0 +1,275 @@
+
+<!--
+File: ecommerce_only.html
+Description: Single-file, accessible e-commerce demo using semantic HTML5 tags and CSS-only interactions. No JavaScript.
+Features included (HTML5 tags used):
+  - <!DOCTYPE>, <html>, <head>, <meta>, <title>
+  - <header>, <nav>, <main>, <section>, <article>, <aside>, <footer>
+  - <figure>, <figcaption>, <picture>, <img>
+  - <form>, <label>, <input>, <button>, <select>, <option>, <textarea>
+  - <ul>, <li>, <details>, <summary>, <progress>, <meter>, <time>, <address>
+  - <source>, <small>, <strong>, <em>
+
+How to use: copy the contents into a file named `index.html` and open in a browser.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pure HTML5 & CSS E‑Commerce Demo</title>
+  <meta name="description" content="A simple static e-commerce demo built with semantic HTML5 tags and CSS — no JavaScript.">
+  <style>
+    /* Base */
+    :root{--bg:#f5f7fb;--card:#fff;--accent:#0b84ff;--accent-2:#6a9cff;--muted:#6b6b6b;--radius:12px;font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:var(--bg);color:#111}
+    a{color:inherit}
+
+    /* Layout container */
+    .container{max-width:1100px;margin:0 auto;padding:20px}
+
+    /* Header / Nav */
+    header{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;padding:18px;border-radius:0 0 18px 18px}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:52px;height:52px;border-radius:10px;background:#fff;color:var(--accent);display:grid;place-items:center;font-weight:800}
+    nav ul{display:flex;gap:10px;list-style:none;margin:0;padding:0}
+    nav a{padding:8px 10px;border-radius:8px;color:rgba(255,255,255,0.95);text-decoration:none}
+    .search{display:flex;gap:8px;margin-top:12px}
+    .search input{flex:1;padding:10px;border-radius:10px;border:0}
+    .search button{padding:10px 12px;border-radius:10px;border:0;background:#fff;color:var(--accent);font-weight:700}
+
+    /* Main grid */
+    main{display:grid;grid-template-columns:1fr 320px;gap:20px;padding:26px 0}
+
+    /* Product list */
+    .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+    article.card{background:var(--card);padding:14px;border-radius:12px;box-shadow:0 8px 24px rgba(15,30,60,.06);display:flex;flex-direction:column;gap:10px}
+    .thumb{height:160px;border-radius:10px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,#f6fbff,#fff)}
+    .meta{display:flex;align-items:center;justify-content:space-between}
+    .price{font-weight:800}
+    .btn{padding:8px 10px;border-radius:10px;border:0;background:var(--accent);color:#fff;cursor:pointer}
+    .muted{color:var(--muted);font-size:13px}
+
+    /* Aside / cart */
+    aside.cart{background:linear-gradient(180deg,#fff, #fbfdff);padding:14px;border-radius:12px;height:100%;box-shadow:0 8px 18px rgba(15,30,60,.04)}
+    .cart h3{margin:0 0 8px 0}
+    .cart-list{display:flex;flex-direction:column;gap:8px}
+    .cart-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;border-radius:8px;background:rgba(10,20,40,.02)}
+    .checkout{margin-top:12px}
+
+    /* Filters */
+    .filters{background:var(--card);padding:12px;border-radius:12px;box-shadow:0 6px 12px rgba(15,30,60,.04)}
+    details{margin-bottom:8px}
+
+    /* Footer */
+    footer{padding:18px 0;color:var(--muted)}
+
+    /* Utility & responsive */
+    .hidden-sm{display:inline-block}
+    @media (max-width:980px){main{grid-template-columns:1fr}aside.cart{order:2} .hidden-sm{display:none}}
+
+    /* Accessibility focus styles */
+    a:focus,button:focus,input:focus,select:focus{outline:3px solid rgba(11,132,255,.25);outline-offset:3px}
+
+    /* Small helpers */
+    .badge{background:#ffefc6;padding:6px 8px;border-radius:999px;font-weight:700;font-size:13px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="top">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">EC</div>
+          <div>
+            <div style="font-weight:800">E‑Cart</div>
+            <div style="font-size:13px;opacity:.95">Semantic HTML5 store</div>
+          </div>
+        </div>
+
+        <nav aria-label="Main navigation">
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="muted hidden-sm">Cart (<strong>0</strong>)</div>
+          <a href="#login" class="btn" role="button">Login</a>
+        </div>
+      </div>
+
+      <div class="search" role="search" aria-label="Product search">
+        <input type="search" placeholder="Search products, e.g. 'phone'" aria-label="Search products">
+        <button>Search</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section aria-labelledby="products-heading">
+      <h2 id="products-heading">Featured Products</h2>
+
+      <div class="filters" aria-label="Filters">
+        <form method="get">
+          <details open>
+            <summary>Category</summary>
+            <label><input type="checkbox" name="cat" value="audio"> Audio</label><br>
+            <label><input type="checkbox" name="cat" value="phone"> Phones</label><br>
+            <label><input type="checkbox" name="cat" value="home"> Home</label>
+          </details>
+
+          <details>
+            <summary>Price</summary>
+            <label for="price">Max price (৳)</label>
+            <input id="price" name="price" type="range" min="0" max="5000" value="2500">
+            <progress value="2500" max="5000"></progress>
+          </details>
+
+          <details>
+            <summary>Sort</summary>
+            <label for="sort">Sort by</label>
+            <select id="sort" name="sort">
+              <option value="popular">Most popular</option>
+              <option value="new">Newest</option>
+              <option value="price_low">Price: Low to High</option>
+            </select>
+          </details>
+        </form>
+      </div>
+
+      <div class="products" id="products">
+        <!-- Product 1 -->
+        <article class="card" aria-labelledby="p1-title">
+          <figure class="thumb">
+            <picture>
+              <source srcset="" type="image/webp">
+              <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8cHJvZHVjdHxlbnwwfHwwfHx8MA%3D%3D" alt="Wireless Headphones placeholder" width="300" height="170">
+            </picture>
+            <figcaption class="muted">Wireless Headphones</figcaption>
+          </figure>
+          <h3 id="p1-title">Wireless Headphones</h3>
+          <p class="muted">Comfortable fit, 40 hours battery.</p>
+          <div class="meta">
+            <div class="price">৳ 2,250</div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <button class="btn">Add to cart</button>
+              <span class="badge">Bestseller</span>
+            </div>
+          </div>
+          <small class="muted">Availability: <time datetime="2025-11-25">In stock</time></small>
+        </article>
+
+        <!-- Product 2 -->
+        <article class="card" aria-labelledby="p2-title">
+          <figure class="thumb">
+            <img src="https://images.pexels.com/photos/3766111/pexels-photo-3766111.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="Portable Charger placeholder" width="300" height="170">
+            <figcaption class="muted">Portable Charger</figcaption>
+          </figure>
+          <h3 id="p2-title">Portable Charger 20,000 mAh</h3>
+          <p class="muted">Fast charging, compact size.</p>
+          <div class="meta">
+            <div class="price">৳ 850</div>
+            <div style="display:flex;gap:8px">
+              <button class="btn">Add to cart</button>
+              <button class="btn" style="background:transparent;color:var(--accent);border:1px solid rgba(11,132,255,.12)">Wishlist</button>
+            </div>
+          </div>
+          <small class="muted">Condition: <strong>New</strong></small>
+        </article>
+
+        <!-- Product 3 -->
+        <article class="card" aria-labelledby="p3-title">
+          <figure class="thumb">
+            <img src="https://img.freepik.com/free-vector/hand-drawn-product-catalog-template_23-2149853529.jpg?semt=ais_hybrid&w=740&q=80" alt="Eco Water Bottle placeholder" width="300" height="170">
+            <figcaption class="muted">Eco Bottle</figcaption>
+          </figure>
+          <h3 id="p3-title">Eco Water Bottle (750ml)</h3>
+          <p class="muted">Stainless steel, insulated.</p>
+          <div class="meta">
+            <div class="price">৳ 420</div>
+            <button class="btn">Add to cart</button>
+          </div>
+          <small class="muted">Reviews: <meter min="0" max="5" value="4.5">4.5/5</meter></small>
+        </article>
+
+        <!-- Product 4 -->
+        <article class="card" aria-labelledby="p4-title">
+          <figure class="thumb">
+            <img src="https://img.freepik.com/free-vector/white-baked-beans-tomato-sauce-illsutration_1284-57860.jpg?semt=ais_hybrid&w=740&q=80" alt="Desk Lamp placeholder" width="300" height="170">
+            <figcaption class="muted">Desk Lamp</figcaption>
+          </figure>
+          <h3 id="p4-title">Adjustable Desk Lamp</h3>
+          <p class="muted">Touch dimmer, USB powered.</p>
+          <div class="meta">
+            <div class="price">৳ 1,200</div>
+            <button class="btn">Add to cart</button>
+          </div>
+          <details>
+            <summary>More details</summary>
+            <p class="muted">This desk lamp has three brightness levels and a flexible neck.</p>
+          </details>
+        </article>
+
+      </div>
+    </section>
+
+    <aside class="cart" aria-labelledby="cart-heading">
+      <h3 id="cart-heading">Your Cart</h3>
+      <div class="cart-list" role="list">
+        <div class="cart-item" role="listitem">
+          <div>
+            <div style="font-weight:700">(Empty)</div>
+            <div class="muted" style="font-size:13px">Add products to see them here.</div>
+          </div>
+          <div class="muted">৳ 0</div>
+        </div>
+      </div>
+
+      <div class="checkout">
+        <form>
+          <label style="display:block;margin-bottom:8px">
+            <span class="muted" style="display:block">Coupon code</span>
+            <input type="text" name="coupon" placeholder="Enter code" style="padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,.06);width:100%">
+          </label>
+
+          <label style="display:block;margin-bottom:8px">
+            <span class="muted" style="display:block">Delivery speed</span>
+            <select style="padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,.06);width:100%">
+              <option>Standard (3-5 days)</option>
+              <option>Express (1-2 days)</option>
+            </select>
+          </label>
+
+          <div style="display:flex;gap:8px">
+            <button class="btn" type="submit">Checkout</button>
+            <button class="btn" style="background:transparent;color:var(--accent);border:1px solid rgba(11,132,255,.12)">Clear</button>
+          </div>
+        </form>
+
+        <hr style="margin:12px 0;border:none;border-top:1px solid rgba(0,0,0,.04)">
+        <small class="muted">Need help? <a href="#contact">Contact us</a></small>
+      </div>
+
+      <address style="margin-top:12px;font-size:13px;color:var(--muted)">
+        E‑Cart Demo<br>
+        123 Market Street<br>
+        Dhaka, Bangladesh
+      </address>
+    </aside>
+  </main>
+
+  <footer class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div>© E‑Cart Demo — 2025</div>
+      <small class="muted">Built with semantic HTML5 & CSS. No JavaScript required for layout.</small>
+    </div>
+  </footer>
+</body>
+</html>
